@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seonwoo (Sunny) Bak</title>
+<meta name="claude:search" content="A personal academic website for a communication PhD candidate on the academic job market. Visitors read about the dissertation on how scientific evidence is reframed as it moves into policy, browse research themes, publications and conference presentations, teaching, and the CV. It looks like an illustrated poster: a deep teal hero with a drawing of a scientific idea travelling from a journal article to a policy brief, a legislature and a phone, then clean white sections. Also called an academic homepage or job market website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1516);--ink:light-dark(#0f1a1c,#e9f1f0);--mute:light-dark(#4b5b5e,#a4b5b4);
+--line:light-dark(#dfe7e6,#1f3234);--soft:light-dark(#eef5f4,#11201f);
+--deep:#0f3b3a;--deep2:#0a2b2b;--sea:#2f7f86;--foam:#bfe3df;--coral:#ff6b4a;--coralInk:light-dark(#c2401f,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em}
+a{color:var(--coralInk);text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.5vw,19px);max-width:66ch}
+.mute{color:var(--mute)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:var(--deep2);color:#fff;border-bottom:1px solid #ffffff1a}
+header.nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none}
+header.nav b{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600;white-space:nowrap;padding:14px 0}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav.scroll a{flex:none;color:#d6ecea;text-decoration:none;padding:14px 10px;font-size:15px;font-weight:500;min-height:44px}
+nav.scroll a:hover{color:#fff}
+
+/* hero */
+#home{background:var(--deep);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.hero .meta{color:var(--foam);font-size:17px;margin:14px 0 20px}
+.hero .lede{color:#e5f2f0}
+.fields{color:var(--foam);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid transparent}
+.btn.pri{background:var(--coral);color:#1b0b06}
+.btn.pri:hover{background:#ff825f}
+.btn.sec{border-color:#ffffff66;color:#fff}
+.btn.sec:hover{background:#ffffff14}
+.art{width:100%;height:auto;display:block}
+
+/* dissertation */
+#dissertation{background:var(--soft)}
+.diss{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.kick{font-size:15px;font-weight:600;color:var(--coralInk);margin-bottom:10px}
+.diss h2{margin-bottom:18px}
+.note{font-size:15px;color:var(--mute);border-left:2px solid var(--line);padding-left:14px;margin-top:8px}
+.fig{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;margin:0}
+.fig h3{font-size:19px;margin-bottom:4px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);position:relative}
+.steps .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;font-size:15px}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15px}
+.measures{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.measures span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+
+/* research */
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(24px,4vw,56px);margin-top:36px}
+.theme{border-top:2px solid var(--ink);padding-top:18px}
+.theme h3{margin-bottom:10px}
+.theme .st{font-size:13px;font-weight:600;color:var(--coralInk);margin-bottom:6px}
+.theme ul{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+.theme li{padding:6px 0;border-top:1px solid var(--line)}
+.statement{margin-top:44px;padding:clamp(22px,3vw,36px);border-radius:14px;background:var(--deep);color:#e5f2f0}
+.statement h3{color:#fff;font-size:24px;margin-bottom:14px}
+.statement p{max-width:75ch}
+.statement p:last-child{margin-bottom:0}
+
+/* pubs */
+#publications{background:var(--soft)}
+.pubs{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 40px;margin-top:36px}
+.pubs h3{font-size:19px;padding-top:20px}
+.pubs ol{list-style:none;margin:0;padding:0}
+.pubs li{padding:18px 0;border-top:1px solid var(--line)}
+.pubs li:first-child{border-top-color:var(--ink)}
+.pt{font-weight:600;font-size:17px;overflow-wrap:break-word}
+.pa{color:var(--mute);font-size:15px;margin-top:4px}
+.pa em{font-style:italic}
+.pl{font-size:14px;margin-top:6px}
+.status{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);margin-left:6px;vertical-align:2px;white-space:nowrap}
+
+/* teaching */
+.teach{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.course{padding:24px;border:1px solid var(--line);border-radius:12px}
+.course .term{color:var(--mute);font-size:15px;margin:4px 0 16px}
+.subjects{display:flex;flex-wrap:wrap;gap:8px}
+.subjects span{padding:8px 14px;border-radius:8px;background:var(--soft);font-weight:500;font-size:15px}
+.strengths h3{font-size:19px;margin-bottom:10px}
+.strengths ul{margin:0;padding-left:1.1em}
+.strengths li{margin-bottom:6px}
+
+/* cv */
+#cv{background:var(--deep);color:#fff}
+#cv .sub{color:var(--foam)}
+.cvgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:32px}
+#cv h3{font-size:20px;color:#fff;margin:0 0 6px}
+.tl{display:grid;margin-bottom:32px}
+.tl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid #ffffff26}
+.tl .y{font-variant-numeric:tabular-nums;color:var(--foam);font-weight:500}
+.tl b{display:block}
+.tl small{color:#cfe5e2;font-size:15px;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 28px}
+.tags span{border:1px solid #ffffff38;border-radius:999px;padding:6px 14px;font-size:14px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:32px}
+.addr{font-size:17px}
+.addr .em{font-family:Newsreader,Georgia,serif;font-size:clamp(21px,2.4vw,28px);display:block;margin:6px 0 18px;overflow-wrap:anywhere}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:900px){
+ .hero,.diss,.contact,.teach,.cvgrid{grid-template-columns:minmax(0,1fr)}
+ .grid4,.pubs{grid-template-columns:minmax(0,1fr)}
+ .pubs h3{padding-top:12px}
+ .art{max-height:340px}
+}
+@media(max-width:520px){
+ header.nav b{display:none}
+ nav.scroll{margin-left:0}
+ .tl div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .btns .btn{flex:1 1 100%}
+}
+@media print{
+ header.nav,.btns,.art{display:none!important}
+ body,#home,#cv,#dissertation,#publications,.statement,.fig,.subjects span{background:#fff!important;color:#000!important}
+ #home *,#cv *,.statement *{color:#000!important}
+ .band{padding:18px 0}
+ a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+ <div class="wrap">
+  <b>Seonwoo (Sunny) Bak</b>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#dissertation">Dissertation</a>
+   <a href="#research">Research</a>
+   <a href="#publications">Publications</a>
+   <a href="#teaching">Teaching</a>
+   <a href="#cv">CV</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<section id="home" class="band">
+ <div class="wrap hero">
+  <div>
+   <div class="badge"><i></i>On the 2026–27 academic job market</div>
+   <h1>Seonwoo (Sunny) Bak</h1>
+   <div class="meta">PhD Candidate, Multi-Sector Communication<br>Division of Mass Communication, St. John's University</div>
+   <p class="lede">I study how scientific evidence is transformed into policy and public narratives, and how those transformations shape meaning, responsibility and policy action. Trained first in marine science, I bring a scientist's eye to how research is selected, simplified and reshaped once it leaves the lab.</p>
+   <p class="fields">Science communication · the science–policy interface · digital discourse analysis · semantic network analysis</p>
+   <div class="btns">
+    <a class="btn pri" href="Seonwoo-Bak-CV.pdf">CV</a>
+    <a class="btn sec" href="#dissertation">Dissertation</a>
+    <a class="btn sec" href="#statement">Research Statement</a>
+   </div>
+  </div>
+
+  <svg class="art" viewBox="0 0 560 440" role="img" aria-labelledby="artT">
+   <title id="artT">A scientific idea travels along a ribbon from a scientific journal, to a think tank policy brief, to a legislature, to a phone showing online discussion; the ribbon changes colour as it is reframed</title>
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a5a"/><stop offset="1" stop-color="#2c7473"/></linearGradient>
+    <linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe3df"/><stop offset=".55" stop-color="#ffb199"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient>
+    <clipPath id="frame"><rect width="560" height="440" rx="22"/></clipPath>
+   </defs>
+   <g clip-path="url(#frame)">
+    <rect width="560" height="440" fill="url(#sky)"/>
+    <path d="M0 330 C120 300 240 340 360 318 C450 302 510 312 560 306 V440 H0Z" fill="#0f3b3a" opacity=".55"/>
+    <path d="M0 372 C140 352 260 384 400 366 C470 358 520 364 560 360 V440 H0Z" fill="#0a2b2b" opacity=".7"/>
+
+    <!-- ribbon (the travelling concept) -->
+    <path d="M78 150 C150 150 150 250 210 250 C280 250 270 150 340 150 C410 150 400 262 470 262" fill="none" stroke="#0a2b2b" stroke-width="16" stroke-linecap="round" opacity=".35" transform="translate(4 6)"/>
+    <path d="M78 150 C150 150 150 250 210 250 C280 250 270 150 340 150 C410 150 400 262 470 262" fill="none" stroke="url(#rib)" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- 1 journal article -->
+    <g transform="translate(26 62)">
+     <rect x="6" y="8" width="96" height="124" rx="6" fill="#0a2b2b" opacity=".35"/>
+     <rect width="96" height="124" rx="6" fill="#ffffff"/>
+     <path d="M96 0 v124 h-14 v-124z" fill="#e4ddd0"/>
+     <rect x="12" y="14" width="58" height="8" rx="2" fill="#0f3b3a"/>
+     <rect x="12" y="30" width="64" height="4" rx="2" fill="#9fb3b1"/><rect x="12" y="40" width="60" height="4" rx="2" fill="#9fb3b1"/>
+     <path d="M14 96 L28 84 L40 90 L54 70 L70 76" fill="none" stroke="#2f7f86" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M12 104 H74" stroke="#9fb3b1" stroke-width="2"/>
+     <rect x="12" y="110" width="44" height="4" rx="2" fill="#9fb3b1"/>
+    </g>
+    <!-- 2 policy brief -->
+    <g transform="translate(160 210)">
+     <rect x="6" y="8" width="100" height="92" rx="6" fill="#0a2b2b" opacity=".35"/>
+     <rect width="100" height="92" rx="6" fill="#fff6ef"/>
+     <rect width="100" height="22" rx="6" fill="#ffb199"/><rect y="14" width="100" height="8" fill="#ffb199"/>
+     <rect x="10" y="7" width="48" height="8" rx="2" fill="#0f3b3a"/>
+     <rect x="10" y="32" width="80" height="4" rx="2" fill="#b8a99c"/><rect x="10" y="42" width="72" height="4" rx="2" fill="#b8a99c"/>
+     <circle cx="16" cy="60" r="4" fill="#ff6b4a"/><rect x="26" y="57" width="56" height="5" rx="2" fill="#0f3b3a"/>
+     <circle cx="16" cy="76" r="4" fill="#ff6b4a"/><rect x="26" y="73" width="46" height="5" rx="2" fill="#0f3b3a"/>
+    </g>
+    <!-- 3 legislature -->
+    <g transform="translate(286 58)">
+     <path d="M54 4 L60 4 L60 14 L54 14z" fill="#ffffff"/>
+     <path d="M20 52 C20 22 94 22 94 52z" fill="#ffffff"/>
+     <path d="M57 28 C80 28 94 38 94 52 H57z" fill="#e4ddd0"/>
+     <rect x="14" y="52" width="86" height="8" fill="#ffffff"/>
+     <g fill="#ffffff"><rect x="20" y="62" width="9" height="38"/><rect x="38" y="62" width="9" height="38"/><rect x="66" y="62" width="9" height="38"/><rect x="84" y="62" width="9" height="38"/></g>
+     <rect x="52" y="62" width="10" height="38" fill="#e4ddd0"/>
+     <rect x="6" y="100" width="102" height="10" fill="#ffffff"/>
+     <rect x="0" y="110" width="114" height="8" fill="#e4ddd0"/>
+    </g>
+    <!-- 4 phone -->
+    <g transform="translate(440 190)">
+     <rect x="6" y="8" width="84" height="150" rx="14" fill="#0a2b2b" opacity=".35"/>
+     <rect width="84" height="150" rx="14" fill="#0b1516"/>
+     <rect x="6" y="14" width="72" height="122" rx="6" fill="#f3f7f6"/>
+     <rect x="12" y="22" width="50" height="22" rx="8" fill="#ffffff" stroke="#cfdad8"/>
+     <rect x="18" y="30" width="36" height="5" rx="2" fill="#4b5b5e"/>
+     <rect x="22" y="52" width="50" height="22" rx="8" fill="#ff6b4a"/>
+     <rect x="28" y="60" width="36" height="5" rx="2" fill="#ffffff"/>
+     <rect x="12" y="82" width="50" height="22" rx="8" fill="#ffffff" stroke="#cfdad8"/>
+     <rect x="18" y="90" width="28" height="5" rx="2" fill="#4b5b5e"/>
+     <rect x="22" y="112" width="44" height="16" rx="8" fill="#2f7f86"/>
+    </g>
+
+    <g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600" fill="#ffffff" stroke="#0f3b3a" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+     <text x="26" y="212">Scientific literature</text>
+     <text x="160" y="324">Think tank briefs</text>
+     <text x="286" y="196">Legislative debate</text>
+     <text x="420" y="372">Public discussion</text>
+    </g>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<section id="dissertation" class="band">
+ <div class="wrap diss">
+  <div>
+   <div class="kick">Dissertation</div>
+   <h2>How scientific evidence is reshaped as it moves from research to policy</h2>
+   <p class="lede">My dissertation traces scientific concepts across three institutional settings: the research literature, think tank policy briefs and legislative debate, using climate science as the case. Using LLM-based thematic and framing analysis, I develop a computational approach to measure how problem definitions, causal attributions and policy recommendations shift as information moves between them.</p>
+   <p>I show that institutional actors do not simply interpret science differently; they reshape it, emphasising certain causes and solutions while downplaying others. The project identifies not only that selective framing occurs, but where in the information chain it emerges and how it is structured, offering empirical evidence for motivated reasoning at the science–policy interface.</p>
+   <p class="note">Related: “Quantifying semantic divergence of climate science concepts in think tank discourse,” extended abstract, 75th Annual International Communication Association Conference, Denver, June 2025.</p>
+  </div>
+  <figure class="fig">
+   <h3>Where the framing shifts</h3>
+   <p class="mute" style="margin:0;font-size:15px">The same concept is traced through each setting</p>
+   <ol class="steps">
+    <li><span class="dot" style="background:#2f7f86">1</span><div><b>Scientific literature</b><span>Baseline: how researchers define the problem and its causes</span></div></li>
+    <li><span class="dot" style="background:#e58a6f">2</span><div><b>Think tank policy briefs</b><span>Evidence selected and repackaged for policy audiences</span></div></li>
+    <li><span class="dot" style="background:#ff6b4a">3</span><div><b>Legislative debate</b><span>Concepts mobilised to argue for or against action</span></div></li>
+   </ol>
+   <div class="measures"><span>Problem definition</span><span>Causal attribution</span><span>Policy recommendation</span></div>
+  </figure>
+ </div>
+</section>
+
+<section id="research" class="band">
+ <div class="wrap">
+  <h2>Research</h2>
+  <p class="lede mute" style="margin-top:12px">One question runs through my work: how information moves across science, policy and the public, and how its meaning changes along the way.</p>
+  <div class="grid4" id="themes"></div>
+
+  <div class="statement" id="statement">
+   <h3>Research statement</h3>
+   <p>I am a PhD candidate in Multi-Sector Communication at St. John's University, where I study how scientific evidence is transformed into policy and public narratives, and how these transformations shape meaning, responsibility and policy action. My work focuses on how evidence is selectively framed and mobilised in ways that influence policy outcomes.</p>
+   <p>In an information environment where choice defines how people encounter policy, narratives show which ideas are sustained and which are ignored. My research on the Inflation Reduction Act uses the Narrative Policy Framework to examine how partisan communities discuss climate policy on Reddit. Much of the discussion centres on assigning blame or credit to political elites, suggesting that pre-existing political identities shape how policy is interpreted more than the policy content itself. That raises the question guiding my ongoing work: is this pattern specific to the U.S., or does it appear differently in other political and cultural settings?</p>
+   <p>My next step is to compare how similar science-based policies, starting with climate policy, are discussed in different regions, focusing on how historical relationships to development, environmental risk and governance shape interpretation. In my research, intercultural competence is not a separate concern but a way of recognising that all narratives, including scientific ones, are shaped by perspective and audience, and something that can be studied and measured. My goal is a research programme that explains not only how information moves across science, policy and the public, but how its meaning changes along the way.</p>
+  </div>
+ </div>
+</section>
+
+<section id="publications" class="band">
+ <div class="wrap">
+  <h2>Publications and presentations</h2>
+  <div class="pubs" id="pubs"></div>
+ </div>
+</section>
+
+<section id="teaching" class="band">
+ <div class="wrap">
+  <h2>Teaching</h2>
+  <p class="lede mute" style="margin-top:12px">Trained in marine science before moving into communication, I help students work through quantitative STEM coursework and make scientific ideas clear.</p>
+  <div class="teach">
+   <div class="course">
+    <h3>Graduate Tutor</h3>
+    <div class="term">The Student-Athlete Center for Excellence, St. John's University · Spring 2023–present</div>
+    <div class="subjects"><span>General Chemistry I</span><span>General Chemistry II</span><span>Calculus I</span><span>Biostatistics</span></div>
+   </div>
+   <div class="strengths">
+    <h3>Teaching strengths</h3>
+    <ul>
+     <li>Science communication</li>
+     <li>Academic support</li>
+     <li>Mentoring students in STEM coursework</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="cv" class="band">
+ <div class="wrap">
+  <h2>Curriculum vitae</h2>
+  <p class="sub" style="margin-top:12px">Education, experience, methods and service. Publications and presentations are listed above.</p>
+  <div class="btns"><a class="btn pri" href="Seonwoo-Bak-CV.pdf">Download CV (PDF)</a></div>
+  <div class="cvgrid">
+   <div>
+    <h3>Education</h3>
+    <div class="tl" id="edu"></div>
+    <h3>Research and professional experience</h3>
+    <div class="tl" id="exp"></div>
+   </div>
+   <div>
+    <h3>Research methods</h3>
+    <div class="tags" id="methods"></div>
+    <h3>Tools</h3>
+    <div class="tags" id="tools"></div>
+    <h3>Research interests</h3>
+    <div class="tags" id="interests"></div>
+    <h3>Professional memberships</h3>
+    <div class="tl" id="mem"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="band">
+ <div class="wrap">
+  <h2>Contact</h2>
+  <div class="contact">
+   <div class="addr">
+    <span class="mute">Email</span>
+    <a class="em" href="mailto:seonwoo.bak21@my.stjohns.edu">seonwoo.bak21@my.stjohns.edu</a>
+    <span class="mute">Division of Mass Communication<br>St. John's University, New York, NY</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap"><span>Seonwoo (Sunny) Bak · St. John's University</span><span>Updated December 2026</span></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const me=s=>esc(s).replace('Bak, S.','<b>Bak, S.</b>');
+
+const themes=[
+ {t:'Science-to-policy translation',s:'Dissertation',d:'How scientific concepts are reshaped as they move from the research literature to think tank briefs and legislative debate, measured with LLM-based framing analysis. Climate science is the case study.',p:['Dissertation (expected January 2027)','Semantic divergence of climate concepts in think tank discourse, ICA 2025']},
+ {t:'Public interpretation of science-based policy',s:'Ongoing',d:'How partisan communities on Reddit discuss the Inflation Reduction Act, using the Narrative Policy Framework. Blame and credit for political elites dominate over policy content.',p:['Inflation Reduction Act narratives on Reddit']},
+ {t:'Science, nature and digital narratives',s:'Under review',d:'Instagram posts about Central Park: organisations foreground ecological conditions and collective responsibility, while individuals frame the park through personal experience and aesthetics.',p:['Communicating restoration, under review at Environmental Communication']},
+ {t:'Science and technology in higher education',s:'Published',d:'How large language models affect students learning programming, and how intercultural competence supports science and sustainability initiatives on campus.',p:['Pedagogical impact of large language models on programming skills, Journal of Computing Sciences in Colleges, 2025','AI & NextGen: careers and curriculum, Philo4Thought symposium 2024','Intercultural competence and sustainability in higher education, 2024']}
+];
+$('themes').innerHTML=themes.map(x=>`<div class="theme"><div class="st">${esc(x.s)}</div><h3>${esc(x.t)}</h3><p class="mute">${esc(x.d)}</p><ul>${x.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+
+const pubs=[
+ {g:'Peer-reviewed articles',items:[
+  {t:'Communicating restoration: Organizational and individual logics of urban nature in the digital age',a:'Bak, S., & Park, S.',v:'Environmental Communication',s:'Under review'},
+  {t:'Evaluating the pedagogical impact of large language models on programming skills in higher education',a:'Crocetti, G., Bak, S., Noory, N. A., & Vautor-Laplaceliere, D. D. (2025)',v:'The Journal of Computing Sciences in Colleges',s:''}
+ ]},
+ {g:'Essays and digital publications',items:[
+  {t:'Sentipensar (Feel-think) with five readings about gender in the global context',a:'Bak, S. (2024)',v:'E-Zine, Issue 4',s:'',u:'https://www.sjuezine.com/e-zine-issue-4'}
+ ]},
+ {g:'Conference presentations',items:[
+  {t:'Quantifying semantic divergence of climate science concepts in think tank discourse',a:'Bak, S. (2025, June)',v:'Extended abstract, 75th Annual International Communication Association Conference, Denver, CO',s:''},
+  {t:'Evaluating the pedagogical impact of large language models on programming skills in data science programs in higher education',a:'Crocetti, G., Bak, S., Noory, N. A., & Vautor-Laplaceliere, D. D. (2024, October)',v:'CCSC Eastern Conference, Emmitsburg, MD',s:''},
+  {t:'AI & NextGen – Careers & curriculum',a:'Bak, S. (2024, May)',v:'Symposium discussion, Philo4Thought International Spring Symposium, New York, NY',s:''},
+  {t:'Building a conceptual model: Exploring the role of intercultural competence in facilitating sustainability initiatives in higher education settings',a:'Bak, S. (2024, April)',v:"St. John's University Student Research Conference, New York, NY",s:''},
+  {t:'Culturally sensitive corporate sustainable responsibility (CSR)',a:'Bak, S., & Volcy, M. (2023, October)',v:'New York State Communications Association Fall 2023 Conference, Callicoon, NY',s:''},
+  {t:'The concomitant impact of development activities on women and environment in Goa: An ecofeminist perspective',a:'Sinha, S., Bak, S., & Collins, C. (2023, March)',v:'Decarbonization, Climate Resilience and Climate Justice Conference, Columbia Climate School, New York, NY',s:''}
+ ]}
+];
+$('pubs').innerHTML=pubs.map(g=>`<h3>${esc(g.g)}</h3><ol>${g.items.map(i=>`<li><div class="pt">${esc(i.t)}${i.s?`<span class="status">${esc(i.s)}</span>`:''}</div><div class="pa">${me(i.a)} · <em>${esc(i.v)}</em></div>${i.u?`<div class="pl"><a href="${esc(i.u)}">Read online</a></div>`:''}</li>`).join('')}</ol>`).join('');
+
+const row=([y,b,s])=>`<div><span class="y">${esc(y)}</span><span><b>${esc(b)}</b><small>${esc(s)}</small></span></div>`;
+$('edu').innerHTML=[
+ ['Expected Jan 2027','PhD, Multi-Sector Communication',"St. John's University, New York, NY"],
+ ['Dec 2022','MS, International Communication',"Collins College of Professional Studies, St. John's University"],
+ ['Feb 2020','BS, Marine Environmental Sciences (dual degree)','College of Natural Sciences, Chungnam National University, Daejeon, South Korea'],
+ ['Aug 2019','BS, Marine Sciences','School of Marine and Atmospheric Sciences, Stony Brook University']
+].map(row).join('');
+$('exp').innerHTML=[
+ ['Fall 2023','Communication Graduate Assistant',"St. John's University Athletics"],
+ ['Jan–Aug 2022','Project Manager','Global Climate Media, New York, NY'],
+ ['2020–2021','Lab Technician','The Gobler Laboratory, Stony Brook University, Southampton, NY']
+].map(row).join('');
+$('mem').innerHTML=[
+ ['2026–present','European Consortium for Political Research (ECPR)','Member'],
+ ['2024–present','International Communication Association (ICA)','Member']
+].map(row).join('');
+const tags=(id,a)=>$(id).innerHTML=a.map(t=>`<span>${esc(t)}</span>`).join('');
+tags('methods',['Discourse analysis','Semantic network analysis','Content analysis','Mixed methods','Qualitative and quantitative analysis']);
+tags('tools',['Python','Qualitative data analysis','Digital humanities tools','Statistical analysis','Data visualization']);
+tags('interests',['Science communication','Digital discourse analysis','Semantic network analysis','Environmental communication','Sustainability communication in higher education','Intercultural competence in global contexts']);
+
+}
+</script>
+</body>
+</html>
